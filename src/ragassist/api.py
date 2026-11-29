@@ -39,8 +39,9 @@ class Ask(BaseModel):
     mode: str = Field(default="agentic", pattern="^(agentic|baseline)$")
 
 
-@app.get("/healthz")
-def healthz():
+@app.get("/health")
+@app.get("/healthz")  # Cloud Run's front end reserves /healthz, so use /health there
+def health():
     return {"ok": True}
 
 
